@@ -113,7 +113,8 @@ http://localhost:8000
 # 6. Refresh page (Ctrl+R)
 # 7. Check: IP should still show 192.168.1.100 ✅
 ```
-**Version:** 2.0  
-**Production Ready:** YES
+**Version:** 4.0
+**Production Ready:** NO
 
-Good luck! 🎯
+FOR Testing currently full release will be pushed soon
+
