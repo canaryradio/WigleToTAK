@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wigle To TAK</title>
+    <style>
+        body {
+            background-color: black;
+            color: yellow;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 40px;
+        }
+
+        h2 {
+            font-size: 20px;
+        }
+
+        h3 {
+            font-size: 16px;
+            color: #FFD700;
+        }
+
+        h4 {
+            font-size: 14px;
+            margin-top: 15px;
+            color: #90EE90;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            color: #90EE90;
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 250px;
+            background-color: #333;
+            color: #FFD700;
+            text-align: left;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -125px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            border: 1px solid #FFD700;
+            font-size: 12px;
+            font-weight: normal;
+        }
+
+        .tooltip .tooltiptext::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #333 transparent transparent transparent;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="color"],
+        select {
+            padding: 5px;
+            margin-top: 5px;
+            width: 75%;
+            background-color: #222;
+            color: yellow;
+            border: 1px solid yellow;
+            border-radius: 3px;
+        }
+
+        button {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        #saveTAKServerButton,
+        #addToWhitelistButton,
+        #addToBlacklistButton,
+        #saveDefaultColorButton,
+        #listFilesButton,
+        #startBroadcastButton,
+        button[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        #takMulticastToggle,
+        #analysisModeToggle {
+            font-size: 18px;
+            width: 200px;
+        }
+
+        #takMulticastToggle.true-state,
+        #analysisModeToggle.realtime-state {
+            background-color: green;
+            color: whitesmoke;
+        }
+
+        #takMulticastToggle.false-state,
+        #analysisModeToggle.postcollection-state {
+            background-color: red;
+            color: whitesmoke;
+        }
+
+        .group-container {
+            border: 2px solid yellow;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 0 10px 10px 0;
+            text-align: left;
+            max-width: 100%;
+        }
+
+        .flex-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .groups-column {
+            flex: 1;
+            min-width: 400px;
+        }
+
+        .read-me-box {
+            border: 2px solid yellow;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 10px;
+            flex: 1;
+            min-width: 350px;
+            max-width: 500px;
+            box-sizing: border-box;
+            max-height: 900px;
+            overflow-y: auto;
+        }
+
+        .read-me-box h2 {
+            margin-top: 0;
+        }
+
+        .read-me-box div {
+            margin-bottom: 15px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .read-me-box div strong {
+            color: #FFD700;
+        }
+
+        .stop-button,
+        #removeFromWhitelistButton,
+        #removeFromBlacklistButton,
+        #stopBroadcastButton {
+            background-color: red !important;
+            color: white;
+        }
+
+        .drop-zone {
+            border: 2px dashed yellow;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            background-color: #1a1a1a;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+
+        .drop-zone:hover,
+        .drop-zone.dragover {
+            background-color: #333;
+            border-color: #FFD700;
+        }
+
+        .drop-zone p {
+            margin: 0;
+            color: #90EE90;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+            gap: 10px;
+        }
+
+        input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            display: inline;
+        }
+
+        .status-message {
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            display: none;
+            font-weight: bold;
+        }
+
+        .status-message.success {
+            background-color: #4CAF50;
+            color: white;
+            display: block;
+        }
+
+        .status-message.error {
+            background-color: #f44336;
+            color: white;
+            display: block;
+        }
+
+        .color-preview {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 2px solid yellow;
+            border-radius: 3px;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="flex-container">
+        <div class="groups-column">
+            <h1>Wigle To TAK</h1>
+            
+            <!-- TAK Server Settings -->
+            <div class="group-container">
+                <h3>TAK Server Configuration
+                    <span class="tooltip">ⓘ
+                        <span class="tooltiptext">Configure the destination TAK server where CoT packets will be sent</span>
+                    </span>
+                </h3>
+                <label for="takServerIpInput">TAK Destination IPv4:
+                    <span class="tooltip">ⓘ
+                        <span class="tooltiptext">IP address of your TAK server. Leave as 0.0.0.0 to disable direct TCP/UDP sending and use multicast only</span>
+                    </span>
+                </label>
+                <input type="text" id="takServerIpInput" placeholder="Default 0.0.0.0">
+                
+                <label for="takServerPortInput">TAK Destination Port:
+                    <span class="tooltip">ⓘ
+                        <span class="tooltiptext">The port on your TAK server configured to receive CoT XML packets</span>
+                    </span>
+                </label>
+                <input type="text" id="takServerPortInput" placeholder="Default 6666">
+                
+                <button id="saveTAKServerButton" type="button">Save</button>
+                <div id="takSettingsStatus" class="status-message"></div>
+                
+                <label for="takMulticastToggle">On/Off Multicast
+                    <span class="tooltip">ⓘ
+                        <span class="tooltiptext">Enable/disable sending to TAK SA multicast address 239.2.3.1:6969</span>
+                    </span>
+                </label>
+                <button id="takMulticastToggle" class="true-state">Broadcasting</button>
+            </div>
+
+            <!-- Default Color Setting -->
+            <div class="group-container">
+                <h3>Default Display Color
+                    <span class="tooltip">ⓘ
+                        <span class="tooltiptext">Set the default color for all devices (can be overridden per device in blacklist)</span>
+                    </span>
+                </h3>
+                <label for="defaultColorInput">Default ARGB Color:
+                    <span class="tooltip">ⓘ
+                        <span class="tooltiptext">Purple: -65281 | Yellow: -256 | Red: -65536 | Blue: -16776961 | Orange: -23296</span>
+                    </span>
+                </label>
+                <input type="text" id="defaultColorInput" placeholder="-65281" value="-65281">
+                <button id="saveDefaultColorButton" type="button">Save Color</button>
+                <div id="colorPreview" class="color-preview" style="background-color: #800080;"></div>
+                <div id="colorStatus" class="status-message"></div>
+            </div>
+
+            <!-- File Selection -->
+            <div class="group-container">
+                <h3>WigleCSV File Selection
+                    <span class="tooltip">ⓘ
+                        <span class="tooltiptext">Select the WigleCSV file to broadcast to TAK</span>
+                    </span>
+                </h3>
+                
+                <label for="directoryInput">WigleCSV Directory:
+                    <span class="tooltip">ⓘ
+                        <span class="tooltiptext">Absolute path to directory containing .wiglecsv files</span>
+                    </span>
+                </label>
+                <input type="text" id="directoryInput" placeholder="Enter absolute path">
+                <button id="listFilesButton" type="button">List Files</button>
+                
+                <label for="selectWigle">Select File:
+                    <span class="tooltip">ⓘ
+                        <span class="tooltiptext">Choose which WigleCSV file to process</span>
+                    </span>
+                </label>
+                <select id="selectWigle" style="width: 100%;">
+                    <option value="">-- Select a file --</option>
+                </select>
+                
+                <h4>Or Drag & Drop / Select File</h4>
+                <div class="drop-zone" id="fileDropZone">
+                    <p>📁 Drag and drop a .wiglecsv file here or click to browse</p>
+                </div>
+                <input type="file" id="fileInput" accept=".wiglecsv" />
+                <div id="fileSelectionStatus" class="status-message"></div>
+                
+                <label for="analysisModeToggle">Analysis Mode
+                    <span class="tooltip">ⓘ
+                        <span class="tooltiptext">Real-time: Process new entries as they appear. Post-collection: Process entire file at once (better for large files)</span>
+                    </span>
+                </label>
+                <button id="analysisModeToggle" class="realtime-state">Real-time</button>
+                
+                <button id="startBroadcastButton" type="button" style="background-color: #4CAF50; color: white; width: 100%; margin-top: 20px;">Start Broadcast</button>
+                <button id="stopBroadcastButton" type="button" class="stop-button" style="width: 100%;">Stop Broadcast</button>
+            </div>
+
+            <!-- Whitelist -->
+            <div class="group-container">
+                <h3>SSID/MAC Whitelist
+                    <span class="tooltip">ⓘ
+                        <span class="tooltiptext">Devices matching these SSID or MAC addresses will NOT be displayed</span>
+                    </span>
+                </h3>
+                <label for="ssidWhitelistInput">SSID Whitelist:</label>
+                <input type="text" id="ssidWhitelistInput" placeholder="Enter SSID">
+                <label for="macWhitelistInput">MAC Whitelist:</label>
+                <input type="text" id="macWhitelistInput" placeholder="Enter MAC address">
+                <button id="addToWhitelistButton" type="button">Add to Whitelist</button>
+                <button id="removeFromWhitelistButton" type="button" class="stop-button">Remove from Whitelist</button>
+                <label>Whitelist Entries:</label>
+                <select id="whitelistDropdown" style="width: 100%;">
+                    <option value="">-- No entries --</option>
+                </select>
+                <div id="whitelistStatus" class="status-message"></div>
+            </div>
+
+            <!-- Blacklist -->
+            <div class="group-container">
+                <h3>SSID/MAC Blacklist with Custom Colors
+                    <span class="tooltip">ⓘ
+                        <span class="tooltiptext">Devices matching these will display with custom colors. Do NOT use -65281 (default purple)</span>
+                    </span>
+                </h3>
+                <label for="ssidBlacklistInput">SSID Blacklist:</label>
+                <input type="text" id="ssidBlacklistInput" placeholder="Enter SSID">
+                <label for="macBlacklistInput">MAC Blacklist:</label>
+                <input type="text" id="macBlacklistInput" placeholder="Enter MAC address">
+                <label for="argbBlacklistInput">ARGB Color:
+                    <span class="tooltip">ⓘ
+                        <span class="tooltiptext">Purple: -65281 | Yellow: -256 | Red: -65536 | Blue: -16776961 | Orange: -23296</span>
+                    </span>
+                </label>
+                <input type="text" id="argbBlacklistInput" placeholder="Enter ARGB value (e.g., -256 for yellow)">
+                <button id="addToBlacklistButton" type="button">Add to Blacklist</button>
+                <button id="removeFromBlacklistButton" type="button" class="stop-button">Remove from Blacklist</button>
+                <label>Blacklist Entries:</label>
+                <select id="blacklistDropdown" style="width: 100%;">
+                    <option value="">-- No entries --</option>
+                </select>
+                <div id="blacklistStatus" class="status-message"></div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="alertOnBlacklistCheckbox">
+                    <label for="alertOnBlacklistCheckbox">Alert when blacklist device found
+                        <span class="tooltip">ⓘ
+                            <span class="tooltiptext">Triggers alerts in server logs when a blacklisted device is encountered</span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Box -->
+        <div class="read-me-box">
+            <h2>📋 Quick Start Guide</h2>
+            
+            <div><strong>Overview:</strong> This application reads WigleCSV files and sends CoT XML packets to TAK clients for real-time or post-collection device plotting.</div>
+            
+            <div><strong>Prerequisites:</strong>
+                <div>• Kismet or similar tool generating .wiglecsv files</div>
+                <div>• GPS/location service configured</div>
+                <div>• TAK server accessible (optional for multicast-only mode)</div>
+            </div>
+
+            <div><strong>Configuration Steps:</strong>
+                <div><strong>1. TAK Server:</strong> Enter your TAK server IP and port (or leave as 0.0.0.0 for multicast only)</div>
+                <div><strong>2. Default Color:</strong> Set the default cursor color for all devices</div>
+                <div><strong>3. File Selection:</strong> Enter the directory path or drag & drop a .wiglecsv file</div>
+                <div><strong>4. Analysis Mode:</strong> Choose Real-time (streaming) or Post-collection (bulk processing)</div>
+            </div>
+
+            <div><strong>Filtering:</strong>
+                <div>• Use <strong>Whitelist</strong> to hide unwanted devices (personal devices, noise)</div>
+                <div>• Use <strong>Blacklist</strong> to highlight interesting devices with custom colors</div>
+            </div>
+
+            <div><strong>Broadcasting:</strong>
+                <div>• Click <strong>Start Broadcast</strong> to begin sending packets</div>
+                <div>• Click <strong>Stop Broadcast</strong> to halt the operation</div>
+                <div>• Multicast toggle enables/disables 239.2.3.1:6969 transmission</div>
+            </div>
+
+            <div><strong>ARGB Color Reference:</strong>
+                <div>• Purple (default): -65281</div>
+                <div>• Yellow: -256</div>
+                <div>• Red: -65536</div>
+                <div>• Blue: -16776961</div>
+                <div>• Orange: -23296</div>
+                <div>⚠️ Do not use -65281 (purple) as a blacklist color since it's the default</div>
+            </div>
+
+            <div><strong>Tips:</strong>
+                <div>• For files with 250+ devices, use Post-collection mode</div>
+                <div>• Keep the WigleCSV directory path accessible (avoid requiring sudo)</div>
+                <div>• Monitor the alerts checkbox to track blacklisted devices</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== Global Variables ====================
+        var takMulticastToggle = true;
+        var analysisMode = 'realtime';
+        var selectedFilePath = "";
+        var isBroadcasting = false;
+
+        // ==================== Utility Functions ====================
+        function showStatus(elementId, message, isError = false) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.textContent = message;
+                element.className = `status-message ${isError ? 'error' : 'success'}`;
+                setTimeout(() => {
+                    element.className = 'status-message';
+                }, 4000);
+            }
+        }
+
+        function sendFetch(url, method, body) {
+            const options = {
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            };
+            if (body) {
+                options.body = JSON.stringify(body);
+            }
+            return fetch(url, options)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+                    throw error;
+                });
+        }
+
+        // ==================== TAK Server Settings ====================
+        document.getElementById("saveTAKServerButton").addEventListener("click", function() {
+            var newTAKServerIP = document.getElementById("takServerIpInput").value || "0.0.0.0";
+            var newTAKServerPort = document.getElementById("takServerPortInput").value || "6666";
+            
+            if (/^\d+$/.test(newTAKServerPort.trim())) {
+                sendFetch('/update_tak_settings', 'POST', {
+                    tak_server_ip: newTAKServerIP,
+                    tak_server_port: newTAKServerPort
+                })
+                .then(response => {
+                    showStatus('takSettingsStatus', 'TAK settings saved successfully!');
+                })
+                .catch(error => {
+                    showStatus('takSettingsStatus', 'Error saving TAK settings: ' + error.message, true);
+                });
+            } else {
+                showStatus('takSettingsStatus', 'Please enter a valid port number', true);
+            }
+        });
+
+        // ==================== Multicast Toggle ====================
+        var multicastButton = document.getElementById("takMulticastToggle");
+        multicastButton.addEventListener("click", function () {
+            takMulticastToggle = !takMulticastToggle;
+            if (takMulticastToggle) {
+                multicastButton.className = "true-state";
+                multicastButton.innerHTML = "Broadcasting";
+            } else {
+                multicastButton.className = "false-state";
+                multicastButton.innerHTML = "Not Broadcasting";
+            }
+            sendFetch('/update_multicast_state', 'POST', { takMulticast: takMulticastToggle })
+                .catch(error => console.error('Error updating multicast:', error));
+        });
+
+        // ==================== Default Color ====================
+        const argbColorMap = {
+            '-65281': '#800080',  // Purple
+            '-256': '#FFFF00',    // Yellow
+            '-65536': '#FF0000',  // Red
+            '-16776961': '#0000FF', // Blue
+            '-23296': '#FFA500'   // Orange
+        };
+
+        function updateColorPreview(argbValue) {
+            const preview = document.getElementById('colorPreview');
+            const hexColor = argbColorMap[argbValue] || '#800080';
+            preview.style.backgroundColor = hexColor;
+        }
+
+        document.getElementById("defaultColorInput").addEventListener("change", function() {
+            updateColorPreview(this.value);
+        });
+
+        document.getElementById("saveDefaultColorButton").addEventListener("click", function() {
+            var colorValue = document.getElementById("defaultColorInput").value || "-65281";
+            sendFetch('/update_default_color', 'POST', { color_argb: colorValue })
+                .then(response => {
+                    updateColorPreview(colorValue);
+                    showStatus('colorStatus', 'Default color updated!');
+                })
+                .catch(error => {
+                    showStatus('colorStatus', 'Error updating color: ' + error.message, true);
+                });
+        });
+
+        // Initialize color preview
+        updateColorPreview('-65281');
+
+        // ==================== Analysis Mode Toggle ====================
+        var analysisModeButton = document.getElementById("analysisModeToggle");
+        analysisModeButton.addEventListener("click", function () {
+            if (analysisMode === 'realtime') {
+                analysisMode = 'postcollection';
+                analysisModeButton.className = "postcollection-state";
+                analysisModeButton.innerHTML = "Post-collection";
+            } else {
+                analysisMode = 'realtime';
+                analysisModeButton.className = "realtime-state";
+                analysisModeButton.innerHTML = "Real-time";
+            }
+            sendFetch('/update_analysis_mode', 'POST', { mode: analysisMode })
+                .catch(error => console.error('Error updating analysis mode:', error));
+        });
+
+        // ==================== File Selection ====================
+        document.getElementById("listFilesButton").addEventListener("click", function() {
+            var directoryPath = document.getElementById("directoryInput").value;
+            if (!directoryPath) {
+                showStatus('fileSelectionStatus', 'Please enter a directory path', true);
+                return;
+            }
+
+            sendFetch(`/list_wigle_files?directory=${encodeURIComponent(directoryPath)}`, 'GET')
+                .then(response => {
+                    const selectElement = document.getElementById("selectWigle");
+                    selectElement.innerHTML = '<option value="">-- Select a file --</option>';
+                    if (response.files && response.files.length > 0) {
+                        response.files.forEach(file => {
+                            const option = document.createElement("option");
+                            option.value = file;
+                            option.textContent = file;
+                            selectElement.appendChild(option);
+                        });
+                        showStatus('fileSelectionStatus', `Found ${response.files.length} file(s)`);
+                    } else {
+                        showStatus('fileSelectionStatus', 'No .wiglecsv files found in directory', true);
+                    }
+                })
+                .catch(error => {
+                    showStatus('fileSelectionStatus', 'Error listing files: ' + error.message, true);
+                });
+        });
+
+        // ==================== Drag & Drop File Selection ====================
+        const dropZone = document.getElementById('fileDropZone');
+        const fileInput = document.getElementById('fileInput');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                const file = files[0];
+                if (file.name.endsWith('.wiglecsv')) {
+                    selectedFilePath = file.name;
+                    showStatus('fileSelectionStatus', `Selected: ${file.name}`);
+                } else {
+                    showStatus('fileSelectionStatus', 'Please select a .wiglecsv file', true);
+                }
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const files = e.target.files;
+            if (files.length > 0) {
+                selectedFilePath = files[0].name;
+                showStatus('fileSelectionStatus', `Selected: ${files[0].name}`);
+            }
+        });
+
+        // ==================== Broadcast Control ====================
+        document.getElementById("startBroadcastButton").addEventListener("click", function() {
+            var directoryPath = document.getElementById("directoryInput").value;
+            var selectedFilename = document.getElementById("selectWigle").value || selectedFilePath;
+
+            if (!directoryPath || !selectedFilename) {
+                showStatus('fileSelectionStatus', 'Please select both directory and file', true);
+                return;
+            }
+
+            isBroadcasting = true;
+            sendFetch('/start_broadcast', 'POST', {
+                directory: directoryPath,
+                filename: selectedFilename
+            })
+            .then(response => {
+                showStatus('fileSelectionStatus', response.message);
+            })
+            .catch(error => {
+                isBroadcasting = false;
+                showStatus('fileSelectionStatus', 'Error starting broadcast: ' + error.message, true);
+            });
+        });
+
+        document.getElementById("stopBroadcastButton").addEventListener("click", function() {
+            isBroadcasting = false;
+            sendFetch('/stop_broadcast', 'POST', {})
+                .then(response => {
+                    showStatus('fileSelectionStatus', 'Broadcast stopped');
+                })
+                .catch(error => {
+                    showStatus('fileSelectionStatus', 'Error stopping broadcast: ' + error.message, true);
+                });
+        });
+
+        // ==================== Whitelist Management ====================
+        function updateWhitelistDropdown() {
+            sendFetch('/get_whitelist', 'GET')
+                .then(response => {
+                    const dropdown = document.getElementById('whitelistDropdown');
+                    dropdown.innerHTML = '<option value="">-- No entries --</option>';
+                    
+                    if (response.ssids) {
+                        response.ssids.forEach(ssid => {
+                            const option = document.createElement('option');
+                            option.value = `ssid:${ssid}`;
+                            option.textContent = `SSID: ${ssid}`;
+                            dropdown.appendChild(option);
+                        });
+                    }
+                    
+                    if (response.macs) {
+                        response.macs.forEach(mac => {
+                            const option = document.createElement('option');
+                            option.value = `mac:${mac}`;
+                            option.textContent = `MAC: ${mac}`;
+                            dropdown.appendChild(option);
+                        });
+                    }
+                })
+                .catch(error => console.error('Error fetching whitelist:', error));
+        }
+
+        document.getElementById("addToWhitelistButton").addEventListener("click", function() {
+            var ssid = document.getElementById("ssidWhitelistInput").value.trim();
+            var mac = document.getElementById("macWhitelistInput").value.trim();
+
+            if (!ssid && !mac) {
+                showStatus('whitelistStatus', 'Enter SSID or MAC address', true);
+                return;
+            }
+
+            sendFetch('/add_to_whitelist', 'POST', { ssid: ssid || null, mac: mac || null })
+                .then(response => {
+                    document.getElementById("ssidWhitelistInput").value = "";
+                    document.getElementById("macWhitelistInput").value = "";
+                    updateWhitelistDropdown();
+                    showStatus('whitelistStatus', response.message);
+                })
+                .catch(error => {
+                    showStatus('whitelistStatus', 'Error: ' + error.message, true);
+                });
+        });
+
+        document.getElementById("removeFromWhitelistButton").addEventListener("click", function() {
+            var selectedValue = document.getElementById("whitelistDropdown").value;
+            if (!selectedValue) {
+                showStatus('whitelistStatus', 'Select an entry to remove', true);
+                return;
+            }
+
+            var [type, value] = selectedValue.split(':');
+            sendFetch('/remove_from_whitelist', 'POST', {
+                ssid: type === 'ssid' ? value : null,
+                mac: type === 'mac' ? value : null
+            })
+            .then(response => {
+                updateWhitelistDropdown();
+                showStatus('whitelistStatus', response.message);
+            })
+            .catch(error => {
+                showStatus('whitelistStatus', 'Error: ' + error.message, true);
+            });
+        });
+
+        // ==================== Blacklist Management ====================
+        function updateBlacklistDropdown() {
+            sendFetch('/get_blacklist', 'GET')
+                .then(response => {
+                    const dropdown = document.getElementById('blacklistDropdown');
+                    dropdown.innerHTML = '<option value="">-- No entries --</option>';
+                    
+                    if (response.ssids) {
+                        Object.entries(response.ssids).forEach(([ssid, color]) => {
+                            const option = document.createElement('option');
+                            option.value = `ssid:${ssid}`;
+                            option.textContent = `SSID: ${ssid} (${color})`;
+                            dropdown.appendChild(option);
+                        });
+                    }
+                    
+                    if (response.macs) {
+                        Object.entries(response.macs).forEach(([mac, color]) => {
+                            const option = document.createElement('option');
+                            option.value = `mac:${mac}`;
+                            option.textContent = `MAC: ${mac} (${color})`;
+                            dropdown.appendChild(option);
+                        });
+                    }
+                })
+                .catch(error => console.error('Error fetching blacklist:', error));
+        }
+
+        document.getElementById("addToBlacklistButton").addEventListener("click", function() {
+            var ssid = document.getElementById("ssidBlacklistInput").value.trim();
+            var mac = document.getElementById("macBlacklistInput").value.trim();
+            var argbValue = document.getElementById("argbBlacklistInput").value.trim();
+
+            if ((!ssid && !mac) || !argbValue) {
+                showStatus('blacklistStatus', 'Enter SSID/MAC and ARGB color value', true);
+                return;
+            }
+
+            if (argbValue === '-65281') {
+                showStatus('blacklistStatus', 'Cannot use -65281 (default color). Choose a different color.', true);
+                return;
+            }
+
+            sendFetch('/add_to_blacklist', 'POST', {
+                ssid: ssid || null,
+                mac: mac || null,
+                argb_value: argbValue
+            })
+            .then(response => {
+                document.getElementById("ssidBlacklistInput").value = "";
+                document.getElementById("macBlacklistInput").value = "";
+                document.getElementById("argbBlacklistInput").value = "";
+                updateBlacklistDropdown();
+                showStatus('blacklistStatus', response.message);
+            })
+            .catch(error => {
+                showStatus('blacklistStatus', 'Error: ' + error.message, true);
+            });
+        });
+
+        document.getElementById("removeFromBlacklistButton").addEventListener("click", function() {
+            var selectedValue = document.getElementById("blacklistDropdown").value;
+            if (!selectedValue) {
+                showStatus('blacklistStatus', 'Select an entry to remove', true);
+                return;
+            }
+
+            var [type, value] = selectedValue.split(':');
+            sendFetch('/remove_from_blacklist', 'POST', {
+                ssid: type === 'ssid' ? value : null,
+                mac: type === 'mac' ? value : null
+            })
+            .then(response => {
+                updateBlacklistDropdown();
+                showStatus('blacklistStatus', response.message);
+            })
+            .catch(error => {
+                showStatus('blacklistStatus', 'Error: ' + error.message, true);
+            });
+        });
+
+        // ==================== Alert on Blacklist Toggle ====================
+        document.getElementById("alertOnBlacklistCheckbox").addEventListener("change", function() {
+            sendFetch('/update_alert_settings', 'POST', { alert_on_blacklist: this.checked })
+                .catch(error => console.error('Error updating alert settings:', error));
+        });
+
+        // ==================== Initialize ====================
+        function loadSettingsFromBackend() {
+            // Load TAK Server Settings
+            sendFetch('/get_tak_settings', 'GET')
+                .then(response => {
+                    document.getElementById("takServerIpInput").value = response.tak_server_ip || "0.0.0.0";
+                    document.getElementById("takServerPortInput").value = response.tak_server_port || "6666";
+                })
+                .catch(error => console.error('Error loading TAK settings:', error));
+
+            // Load Multicast State
+            sendFetch('/get_multicast_state', 'GET')
+                .then(response => {
+                    takMulticastToggle = response.takMulticast;
+                    var multicastButton = document.getElementById("takMulticastToggle");
+                    if (takMulticastToggle) {
+                        multicastButton.className = "true-state";
+                        multicastButton.innerHTML = "Broadcasting";
+                    } else {
+                        multicastButton.className = "false-state";
+                        multicastButton.innerHTML = "Not Broadcasting";
+                    }
+                })
+                .catch(error => console.error('Error loading multicast state:', error));
+
+            // Load Analysis Mode
+            sendFetch('/get_analysis_mode', 'GET')
+                .then(response => {
+                    analysisMode = response.mode || 'realtime';
+                    var analysisModeButton = document.getElementById("analysisModeToggle");
+                    if (analysisMode === 'realtime') {
+                        analysisModeButton.className = "realtime-state";
+                        analysisModeButton.innerHTML = "Real-time";
+                    } else {
+                        analysisModeButton.className = "postcollection-state";
+                        analysisModeButton.innerHTML = "Post-collection";
+                    }
+                })
+                .catch(error => console.error('Error loading analysis mode:', error));
+
+            // Load Default Color
+            sendFetch('/get_default_color', 'GET')
+                .then(response => {
+                    var colorValue = response.color_argb || "-65281";
+                    document.getElementById("defaultColorInput").value = colorValue;
+                    updateColorPreview(colorValue);
+                })
+                .catch(error => console.error('Error loading default color:', error));
+
+            // Load Alert Settings
+            sendFetch('/get_alert_settings', 'GET')
+                .then(response => {
+                    document.getElementById("alertOnBlacklistCheckbox").checked = response.alert_on_blacklist || false;
+                })
+                .catch(error => console.error('Error loading alert settings:', error));
+
+            // Load Whitelist and Blacklist
+            updateWhitelistDropdown();
+            updateBlacklistDropdown();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSettingsFromBackend();
+        });
+    </script>    
+</body>
+
+</html>
