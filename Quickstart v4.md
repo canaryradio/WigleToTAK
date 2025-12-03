@@ -123,13 +123,6 @@ pip install -r requirements.txt
 - Save color using "Save Color" button
 - Restart broadcast for changes to take effect
 
-## Files Modified
-
-- `WigletoTAK.py` - FastAPI backend with new GET endpoints
-- `templates/WigleToTAK.html` - Settings auto-load on page open
-- `requirements.txt` - Updated dependencies
-- `UPDATES.md` - Detailed change documentation
-
 ## Backward Compatibility
 
 ✅ All features from previous version work identically

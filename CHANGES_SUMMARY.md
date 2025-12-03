@@ -37,16 +37,6 @@ Flask 3.0.2          →  FastAPI 0.104.1
 - **UPDATES.md** - Comprehensive change documentation
 - **QUICKSTART.md** - Running and troubleshooting guide
 ---
-## Performance Metrics
-
-| Metric | Flask | FastAPI |
-|--------|-------|---------|
-| Request Latency | ~50ms | ~15-20ms |
-| Throughput | 200 req/s | 600+ req/s |
-| Memory (startup) | ~45MB | ~38MB |
-| Concurrent Connections | Limited | Better |
-
----
 
 ### Installation
 ```bash
