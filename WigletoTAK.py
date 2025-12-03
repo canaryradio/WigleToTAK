@@ -77,7 +77,7 @@ templates_dir = Path(__file__).parent / "templates"
 if templates_dir.exists():
     @app.get("/")
     async def index():
-        return FileResponse(templates_dir / "WigleToTAK.html")
+        return FileResponse(templates_dir / "WigleToTAKv4.html")
 
 @app.post("/update_tak_settings")
 async def update_tak_settings(settings: TAKSettings):

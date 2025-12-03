@@ -1,4 +1,4 @@
-# WigleToTAK - Modernization & Bug Fix Summary
+# WigleToTAK - Modernization & Changes Summary
 
 ## Project Overview
 This repository contains a modernization of the WigleToTAK application. It is intended to be an opinionated version of WigleToTAK
@@ -56,8 +56,7 @@ The output ip will print to the console
 ---
 
 ## Future Enhancement Opportunities
-1. **Persistence** - SQLite/PostgreSQL for list storage
+1. **Persistence** - SQLite/PostgreSQL for list storage (likely will get Forked into the P.A.C.E. Repo)
 2. **Config Files** - JSON/YAML settings import/export
 3. **Batch Operations** - Import/export lists
-8. **Updated Webpage** - Opinionated Setup
 ---

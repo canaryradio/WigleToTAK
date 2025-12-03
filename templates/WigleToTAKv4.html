@@ -5,60 +5,131 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wigle To TAK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --grey-dark: #1a1a1a;
+            --grey-medium: #2d2d2d;
+            --grey-light: #3d3d3d;
+            --grey-lighter: #4a4a4a;
+            --text-light: #e0e0e0;
+            --text-lighter: #f5f5f5;
+            --terracotta: #C86432;
+            --dusty-rose: #A87C7C;
+            --accent-text: #ffd700;
+            --muted-green: #7A8A5E;
+            --accent-warm: #D4A574;
+            --accent-cool: #4A7C8C;
+            --shadow-light: rgba(0, 0, 0, 0.3);
+            --shadow-medium: rgba(0, 0, 0, 0.5);
+        }
+
         body {
-            background-color: black;
-            color: yellow;
-            font-family: Arial, sans-serif;
-            padding: 20px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #252525 50%, #1f1f1f 100%);
+            background-attachment: fixed;
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Subtle dark shimmer effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 30%, rgba(100, 100, 100, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(50, 50, 50, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Heat shimmer animation */
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.8; transform: translateY(-1px); }
+            50% { opacity: 0.95; transform: translateY(1px); }
         }
 
         h1 {
-            font-size: 40px;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--accent-text);
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
         }
 
         h2 {
-            font-size: 20px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent-text);
+            margin: 1.5rem 0 1rem 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         h3 {
-            font-size: 16px;
-            color: #FFD700;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent-text);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
         h4 {
-            font-size: 14px;
-            margin-top: 15px;
-            color: #90EE90;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            color: var(--text-lighter);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .tooltip {
             position: relative;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
             cursor: help;
-            color: #90EE90;
-            margin-left: 5px;
-            font-weight: bold;
+            color: var(--accent-text);
+            margin-left: 0.3rem;
+            font-weight: 600;
+            font-size: 1.1rem;
         }
 
         .tooltip .tooltiptext {
             visibility: hidden;
-            width: 250px;
-            background-color: #333;
-            color: #FFD700;
+            width: 280px;
+            background: var(--grey-dark);
+            color: var(--text-light);
             text-align: left;
-            border-radius: 6px;
-            padding: 10px;
+            border-radius: 12px;
+            padding: 1rem;
             position: absolute;
-            z-index: 1;
+            z-index: 1000;
             bottom: 125%;
             left: 50%;
-            margin-left: -125px;
+            margin-left: -140px;
             opacity: 0;
-            transition: opacity 0.3s;
-            border: 1px solid #FFD700;
-            font-size: 12px;
-            font-weight: normal;
+            transition: opacity 0.3s ease;
+            border-left: 4px solid var(--accent-text);
+            box-shadow: 0 8px 24px var(--shadow-medium);
+            font-size: 0.85rem;
+            font-weight: 400;
+            line-height: 1.5;
         }
 
         .tooltip .tooltiptext::after {
@@ -66,44 +137,77 @@
             position: absolute;
             top: 100%;
             left: 50%;
-            margin-left: -5px;
-            border-width: 5px;
+            margin-left: -8px;
+            border-width: 8px;
             border-style: solid;
-            border-color: #333 transparent transparent transparent;
+            border-color: var(--grey-dark) transparent transparent transparent;
         }
 
         .tooltip:hover .tooltiptext {
             visibility: visible;
             opacity: 1;
+            animation: shimmer 2s ease-in-out infinite;
         }
 
         label {
             display: block;
-            margin-top: 10px;
-            font-weight: bold;
+            margin-top: 1rem;
+            font-weight: 500;
+            color: var(--text-lighter);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         input[type="text"],
         input[type="color"],
         select {
-            padding: 5px;
-            margin-top: 5px;
-            width: 75%;
-            background-color: #222;
-            color: yellow;
-            border: 1px solid yellow;
-            border-radius: 3px;
+            padding: 0.75rem 1rem;
+            margin-top: 0.5rem;
+            width: 100%;
+            background-color: var(--grey-medium);
+            color: var(--text-lighter);
+            border: 2px solid var(--grey-light);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="color"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--accent-text);
+            background-color: var(--grey-light);
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.15);
         }
 
         button {
-            padding: 10px;
+            padding: 0.85rem 1.5rem;
             border: none;
-            border-radius: 5px;
+            border-radius: 8px;
             cursor: pointer;
-            margin-top: 10px;
-            font-weight: bold;
+            margin-top: 0.8rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px var(--shadow-light);
         }
-        
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--shadow-medium);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px var(--shadow-light);
+        }
+
         #saveTAKServerButton,
         #addToWhitelistButton,
         #addToBlacklistButton,
@@ -111,103 +215,175 @@
         #listFilesButton,
         #startBroadcastButton,
         button[type="submit"] {
-            background-color: #4CAF50;
-            color: white;
+            background: linear-gradient(135deg, #4a7c3a, #356b2f);
+            color: var(--text-lighter);
+        }
+
+        #saveTAKServerButton:hover,
+        #addToWhitelistButton:hover,
+        #addToBlacklistButton:hover,
+        #saveDefaultColorButton:hover,
+        #listFilesButton:hover,
+        #startBroadcastButton:hover {
+            background: linear-gradient(135deg, #356b2f, #4a7c3a);
         }
 
         #takMulticastToggle,
         #analysisModeToggle {
-            font-size: 18px;
-            width: 200px;
+            font-size: 1rem;
+            width: 100%;
+            max-width: 250px;
         }
 
         #takMulticastToggle.true-state,
         #analysisModeToggle.realtime-state {
-            background-color: green;
-            color: whitesmoke;
+            background: linear-gradient(135deg, #4a7c3a, #356b2f);
+            color: var(--text-lighter);
         }
 
         #takMulticastToggle.false-state,
         #analysisModeToggle.postcollection-state {
-            background-color: red;
-            color: whitesmoke;
+            background: linear-gradient(135deg, #7c3a3a, #6b2f2f);
+            color: var(--text-lighter);
         }
 
         .group-container {
-            border: 2px solid yellow;
-            padding: 20px;
-            border-radius: 10px;
-            margin: 0 10px 10px 0;
+            background: linear-gradient(135deg, var(--grey-medium) 0%, var(--grey-light) 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
             text-align: left;
-            max-width: 100%;
+            border-left: 5px solid var(--accent-text);
+            box-shadow: 0 10px 30px var(--shadow-medium);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .group-container:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px var(--shadow-medium);
         }
 
         .flex-container {
             display: flex;
             flex-wrap: wrap;
-            gap: 20px;
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
         }
 
         .groups-column {
             flex: 1;
-            min-width: 400px;
+            min-width: 350px;
         }
 
         .read-me-box {
-            border: 2px solid yellow;
-            border-radius: 10px;
-            padding: 15px;
-            margin-top: 10px;
+            background: linear-gradient(135deg, var(--grey-dark) 0%, var(--grey-medium) 100%);
+            border-radius: 16px;
+            padding: 2rem;
             flex: 1;
-            min-width: 350px;
+            min-width: 320px;
             max-width: 500px;
             box-sizing: border-box;
             max-height: 900px;
             overflow-y: auto;
+            border-left: 5px solid var(--accent-text);
+            box-shadow: 0 10px 30px var(--shadow-medium);
+            position: relative;
+            z-index: 1;
+        }
+
+        .read-me-box::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .read-me-box::-webkit-scrollbar-track {
+            background: var(--grey-dark);
+            border-radius: 10px;
+        }
+
+        .read-me-box::-webkit-scrollbar-thumb {
+            background: var(--accent-text);
+            border-radius: 10px;
+        }
+
+        .read-me-box::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-warm);
         }
 
         .read-me-box h2 {
             margin-top: 0;
+            color: var(--accent-text);
         }
 
         .read-me-box div {
-            margin-bottom: 15px;
-            font-size: 13px;
-            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--text-light);
         }
 
         .read-me-box div strong {
-            color: #FFD700;
+            color: var(--accent-text);
         }
 
         .stop-button,
         #removeFromWhitelistButton,
         #removeFromBlacklistButton,
         #stopBroadcastButton {
-            background-color: red !important;
-            color: white;
+            background: linear-gradient(135deg, #7c3a3a, #6b2f2f) !important;
+            color: var(--text-lighter);
+        }
+
+        .stop-button:hover,
+        #removeFromWhitelistButton:hover,
+        #removeFromBlacklistButton:hover,
+        #stopBroadcastButton:hover {
+            background: linear-gradient(135deg, #6b2f2f, #7c3a3a) !important;
         }
 
         .drop-zone {
-            border: 2px dashed yellow;
-            border-radius: 8px;
-            padding: 20px;
+            border: 3px dashed var(--grey-lighter);
+            border-radius: 12px;
+            padding: 2rem;
             text-align: center;
-            background-color: #1a1a1a;
+            background: var(--grey-dark);
             cursor: pointer;
-            transition: background-color 0.3s;
-            margin-top: 10px;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .drop-zone::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(150, 150, 150, 0.1) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .drop-zone:hover::before,
+        .drop-zone.dragover::before {
+            transform: translateX(100%);
         }
 
         .drop-zone:hover,
         .drop-zone.dragover {
-            background-color: #333;
-            border-color: #FFD700;
+            background: var(--grey-light);
+            border-color: var(--accent-text);
+            box-shadow: 0 8px 24px rgba(255, 215, 0, 0.2);
         }
 
         .drop-zone p {
             margin: 0;
-            color: #90EE90;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 1rem;
         }
 
         #fileInput {
@@ -217,49 +393,125 @@
         .checkbox-group {
             display: flex;
             align-items: center;
-            margin-top: 10px;
-            gap: 10px;
+            margin-top: 1rem;
+            gap: 0.75rem;
         }
 
         input[type="checkbox"] {
-            width: auto;
+            width: 1.2rem;
+            height: 1.2rem;
             margin: 0;
             cursor: pointer;
+            accent-color: var(--accent-text);
+            border-radius: 4px;
         }
 
         .checkbox-group label {
             margin: 0;
             display: inline;
+            font-weight: 500;
+            text-transform: none;
+            letter-spacing: normal;
+            color: var(--text-lighter);
         }
 
         .status-message {
-            padding: 10px;
-            margin-top: 10px;
-            border-radius: 5px;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 8px;
             display: none;
-            font-weight: bold;
+            font-weight: 600;
+            animation: slideIn 0.3s ease;
+            border-left: 4px solid;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
         }
 
         .status-message.success {
-            background-color: #4CAF50;
-            color: white;
+            background: linear-gradient(135deg, #3a5c2a, #2f4b22);
+            color: var(--text-lighter);
             display: block;
+            border-left-color: #5a8c3a;
         }
 
         .status-message.error {
-            background-color: #f44336;
-            color: white;
+            background: linear-gradient(135deg, #5c3a3a, #4b2f2f);
+            color: var(--text-lighter);
             display: block;
+            border-left-color: #8c3a3a;
         }
 
         .color-preview {
             display: inline-block;
-            width: 30px;
-            height: 30px;
-            border: 2px solid yellow;
-            border-radius: 3px;
-            margin-left: 10px;
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--accent-text);
+            border-radius: 8px;
+            margin-left: 1rem;
             vertical-align: middle;
+            box-shadow: 0 4px 12px var(--shadow-medium);
+            transition: all 0.3s ease;
+        }
+
+        .color-preview:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px var(--shadow-medium);
+        }
+
+        @media (max-width: 1024px) {
+            .flex-container {
+                flex-direction: column;
+            }
+
+            .groups-column {
+                min-width: 100%;
+            }
+
+            .read-me-box {
+                max-width: 100%;
+                max-height: 500px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.2rem;
+            }
+
+            .group-container {
+                padding: 1.5rem;
+            }
+
+            .read-me-box {
+                padding: 1.5rem;
+            }
+
+            input[type="text"],
+            input[type="color"],
+            select {
+                font-size: 16px; /* Prevents zoom on iOS */
+            }
         }
     </style>
 </head>
@@ -267,11 +519,11 @@
 <body>
     <div class="flex-container">
         <div class="groups-column">
-            <h1>Wigle To TAK</h1>
+            <h1>🏜️ Wigle To TAK</h1>
             
             <!-- TAK Server Settings -->
             <div class="group-container">
-                <h3>TAK Server Configuration
+                <h3>⚙️ TAK Server Configuration
                     <span class="tooltip">ⓘ
                         <span class="tooltiptext">Configure the destination TAK server where Cursor on Target (CoT) packets will be sent</span>
                     </span>
@@ -303,7 +555,7 @@
 
             <!-- Default Color Setting -->
             <div class="group-container">
-                <h3>Default Display Color
+                <h3>🎨 Default Display Color
                     <span class="tooltip">ⓘ
                         <span class="tooltiptext">Set the default color for all devices (can be overridden per device in blacklist)</span>
                     </span>
@@ -321,7 +573,7 @@
 
             <!-- File Selection -->
             <div class="group-container">
-                <h3>WigleCSV File Selection
+                <h3>📂 WigleCSV File Selection
                     <span class="tooltip">ⓘ
                         <span class="tooltiptext">Select the WigleCSV file to broadcast to TAK</span>
                     </span>
@@ -364,7 +616,7 @@
 
             <!-- Whitelist -->
             <div class="group-container">
-                <h3>SSID/MAC Whitelist
+                <h3>✅ SSID/MAC Whitelist
                     <span class="tooltip">ⓘ
                         <span class="tooltiptext">Devices matching these SSID or MAC addresses will NOT be displayed</span>
                     </span>
@@ -384,7 +636,7 @@
 
             <!-- Blacklist -->
             <div class="group-container">
-                <h3>SSID/MAC Blacklist with Custom Colors
+                <h3>🔴 SSID/MAC Blacklist with Custom Colors
                     <span class="tooltip">ⓘ
                         <span class="tooltiptext">Devices matching these will display with custom colors. Do NOT use -65281 (default purple)</span>
                     </span>
