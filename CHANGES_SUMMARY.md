@@ -2,20 +2,13 @@
 
 ## Project Overview
 This repository contains a modernization of the WigleToTAK application. It is intended to be an opinionated version of WigleToTAK
-
-## Issues Addressed
-
-### Backend Issues
- JavaScript event listeners incomplete | All callbacks fully implemented |
- Missing form inputs and IDs | All inputs added and functional |
- TAK Server settings not saved | Full save/validation implemented |
- Both SSID and MAC checked |
+---
 
 ### Framework
 - **Migrated from Flask to FastAPI** for modern architecture and 2-3x performance improvement
 ---
 
-## New Features Implemented ✅
+## New Features Implemented 
 
 | 1 | Default color customization
 | 2 | Inline tooltips
@@ -23,18 +16,9 @@ This repository contains a modernization of the WigleToTAK application. It is in
 | 4 | ATAK alert option
 | 5 | Whitelist/Blacklist get endpoints 
 ---
-## Technical Changes
-
-### Framework Migration: Flask → FastAPI
-```
-Flask 3.0.2          →  FastAPI 0.104.1
-                         + Uvicorn 0.24.0
-                         + python-multipart
-                         +jinja2
-```
 
 ### New Documentation Files
-- **UPDATES.md** - Comprehensive change documentation
+- **README.md** - Comprehensive change documentation
 - **QUICKSTART.md** - Running and troubleshooting guide
 ---
 
@@ -49,15 +33,11 @@ pip install -r requirements.txt
 python WigletoTAK.py
 ```
 
-### Access
-- Web UI: http://localhost:8000
-- API Docs: http://localhost:8000/docs
-- ReDoc: http://localhost:8000/redoc
-
+### Output 
+The output ip will print to the console
 ---
 
-## Testing Performed ✅
-
+## Testing Performed 
 - [X] Application starts without errors
 - [] All 15 API endpoints respond correctly
 - [X] Form inputs and controls functional
@@ -76,8 +56,8 @@ python WigletoTAK.py
 ---
 
 ## Future Enhancement Opportunities
-
 1. **Persistence** - SQLite/PostgreSQL for list storage
 2. **Config Files** - JSON/YAML settings import/export
 3. **Batch Operations** - Import/export lists
 8. **Updated Webpage** - Opinionated Setup
+---
