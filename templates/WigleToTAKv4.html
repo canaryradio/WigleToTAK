@@ -273,7 +273,7 @@
             <div class="group-container">
                 <h3>TAK Server Configuration
                     <span class="tooltip">ⓘ
-                        <span class="tooltiptext">Configure the destination TAK server where CoT packets will be sent</span>
+                        <span class="tooltiptext">Configure the destination TAK server where Cursor on Target (CoT) packets will be sent</span>
                     </span>
                 </h3>
                 <label for="takServerIpInput">TAK Destination IPv4:
@@ -288,14 +288,14 @@
                         <span class="tooltiptext">The port on your TAK server configured to receive CoT XML packets</span>
                     </span>
                 </label>
-                <input type="text" id="takServerPortInput" placeholder="Default 6666">
+                <input type="text" id="takServerPortInput" placeholder="Default 9999">
                 
                 <button id="saveTAKServerButton" type="button">Save</button>
                 <div id="takSettingsStatus" class="status-message"></div>
                 
                 <label for="takMulticastToggle">On/Off Multicast
                     <span class="tooltip">ⓘ
-                        <span class="tooltiptext">Enable/disable sending to TAK SA multicast address 239.2.3.1:6969</span>
+                        <span class="tooltiptext">Enable/disable sending to TAK SA multicast address</span>
                     </span>
                 </label>
                 <button id="takMulticastToggle" class="true-state">Broadcasting</button>
