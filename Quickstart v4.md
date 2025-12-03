@@ -139,7 +139,3 @@ pip install -r requirements.txt
 ✅ Same filtering logic
 
 Existing WigleCSV files and TAK configurations will work without modification!
-
-## Questions or Issues?
-
-See `UPDATES.md` for comprehensive documentation of all changes.

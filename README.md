@@ -85,3 +85,35 @@ MAC Blacklist is for devices that you want to display in a color other than the 
 
 <img width="519" alt="Screenshot 2024-05-19 at 2 23 45 PM" src="https://github.com/canaryradio/WigleToTAK/assets/127666889/5801450e-a06e-49ed-97e7-194ebb49eaa5">
 
+
+
+
+//////////////////////////////////////////////////V4 Edit 
+#
+
+### Configuration (1 file)
+- **requirements.txt** - All dependencies specified
+---
+
+## 🚀 How to Setup
+
+### Quick Test (2 minutes)
+```bash
+# 1. Install dependencies
+pip install -r requirements.txt
+
+# 2. Run the app
+python WigletoTAK.py
+
+# 3. Open in browser
+http://localhost:8000
+
+# 4. Change TAK IP to 192.168.1.100
+# 5. Click "Save"
+# 6. Refresh page (Ctrl+R)
+# 7. Check: IP should still show 192.168.1.100 ✅
+```
+**Version:** 2.0  
+**Production Ready:** YES
+
+Good luck! 🎯
