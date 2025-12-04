@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  wigletotak:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: wigletotak-v6
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount for WigleCSV files
+      - ./data:/data
+      # Optional: mount for persistent data if needed
+      - wigletotak-data:/app/data
+    environment:
+      # Optional: set TAK server defaults
+      TAK_SERVER_IP: 0.0.0.0
+      TAK_SERVER_PORT: 6666
+      # Optional: set multicast group
+      MULTICAST_GROUP: 239.2.3.1
+      MULTICAST_PORT: 6969
+    restart: unless-stopped
+    networks:
+      - wigletotak-network
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/').read()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  wigletotak-data:
+    driver: local
+
+networks:
+  wigletotak-network:
+    driver: bridge
